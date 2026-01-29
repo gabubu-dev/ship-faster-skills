@@ -1,0 +1,103 @@
+# {{ project_name }}
+
+Generated with Ship-Faster using the `{{ skill_name }}` skill.
+
+## Quick Start
+
+```bash
+# Navigate to project
+cd {{ project_name }}
+
+{% if skill_name == 'webapp' or skill_name == 'api' %}
+# Install dependencies
+pip install -e .
+
+# Run with auto-reload
+python app/main.py
+{% elif skill_name == 'dashboard' %}
+# Install dependencies
+pip install -r requirements.txt
+
+# Run locally
+streamlit run app/main.py
+{% else %}
+# Install dependencies
+pip install -r requirements.txt
+
+# Run the bot
+python -m app.main
+{% endif %}
+```
+
+## Deploy
+
+```bash
+# Deploy to Railway
+ship deploy railway
+
+# Or deploy to Fly.io
+ship deploy fly
+```
+
+## Project Structure
+
+```
+{{ project_name }}/
+├── app/                    # Application code
+{% if skill_name == 'webapp' %}
+│   ├── main.py            # FastAPI entry point
+│   ├── routes/            # Page routes
+│   ├── models/            # Database models
+│   ├── templates/         # Jinja2 templates
+│   └── static/            # CSS/JS assets
+{% elif skill_name == 'dashboard' %}
+│   ├── main.py            # Streamlit entry point
+│   ├── pages/             # Dashboard pages
+│   └── utils/             # Data utilities
+{% elif skill_name == 'api' %}
+│   ├── main.py            # FastAPI entry point
+│   ├── routes/            # API endpoints
+│   ├── models/            # Database models
+│   ├── schemas/           # Pydantic schemas
+│   └── core/              # Config & security
+{% else %}
+│   ├── main.py            # Entry point
+│   ├── handlers/          # Command handlers
+│   ├── adapters/          # Platform adapters
+│   └── tasks/             # Scheduled jobs
+{% endif %}
+├── tests/                 # Test files
+├── Dockerfile             # Container definition
+├── docker-compose.yml     # Local development
+{% if skill_name == 'webapp' or skill_name == 'api' %}
+├── pyproject.toml         # Python dependencies
+{% else %}
+├── requirements.txt       # Python dependencies
+{% endif %}
+└── deploy/                # Deployment configs
+```
+
+## Environment Variables
+
+Copy `.env.example` to `.env` and fill in your values.
+
+## Development
+
+{% if skill_name == 'webapp' or skill_name == 'api' %}
+```bash
+# Run tests
+pytest
+
+# Format code
+black app/
+```
+{% else %}
+```bash
+# Local development with Docker
+docker-compose up
+```
+{% endif %}
+
+---
+
+Built with [Ship-Faster](https://github.com/clawdotbot/ship-faster) 🚀

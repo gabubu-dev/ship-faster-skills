@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to {{ title }}</h1>
+    <p>A modern web application built with FastAPI and Ship-Faster.</p>
+    <div class="cta-buttons">
+        <a href="/about" class="btn btn-primary">Learn More</a>
+        <a href="https://fastapi.tiangolo.com" target="_blank" class="btn btn-secondary">FastAPI Docs</a>
+    </div>
+</div>
+
+<div class="features">
+    <div class="feature">
+        <h3>⚡ Fast</h3>
+        <p>Built on Starlette and Pydantic for high performance.</p>
+    </div>
+    <div class="feature">
+        <h3>🔒 Type Safe</h3>
+        <p>Full type hints and automatic validation.</p>
+    </div>
+    <div class="feature">
+        <h3>🚀 Production Ready</h3>
+        <p>Docker containerized with multiple deploy targets.</p>
+    </div>
+</div>
+{% endblock %}
